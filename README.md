@@ -1,0 +1,1 @@
+Eu escolhi o gemini 2.5 por ser o mais recente e com opções gratuitas, e cheguei a criar toda a interfasse ultilizando o html + css para o frontend, backend com node.js e supabase como banco de dados. Mas infelizmente não consegui fazer o programa rodar. 
