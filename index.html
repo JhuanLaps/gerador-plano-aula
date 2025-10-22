@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerador de Plano de Aula</title>
+  <style>
+    body { font-family: Arial; max-width: 700px; margin: 40px auto; }
+    label { display:block; margin-top:10px; }
+    input, textarea, select { width:100%; padding:8px; }
+    button { margin-top:15px; padding:10px; }
+    pre { background:#f2f2f2; padding:10px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <h1>Gerador de Plano de Aula com IA</h1>
+
+  <label>Título da aula:</label>
+  <input id="titulo" placeholder="Ex: Animais da fazenda" />
+
+  <label>Disciplina:</label>
+  <input id="disciplina" placeholder="Ex: Ciências" />
+
+  <label>Série/Ano:</label>
+  <input id="serie" placeholder="Ex: 2º ano" />
+
+  <label>Duração (minutos):</label>
+  <input id="duracao" type="number" />
+
+  <label>Habilidade BNCC (opcional):</label>
+  <input id="bncc" placeholder="Ex: EF02CI01" />
+
+  <button onclick="gerar()">Gerar Plano</button>
+
+  <h2>Resultado:</h2>
+  <pre id="saida"></pre>
+
+<script>
+async function gerar() {
+  const dados = {
+    titulo: document.getElementById('titulo').value,
+    disciplina: document.getElementById('disciplina').value,
+    serie_ano: document.getElementById('serie').value,
+    duracao_minutos: document.getElementById('duracao').value,
+    habilidade_bncc: document.getElementById('bncc').value
+  };
+
+  document.getElementById('saida').textContent = "Gerando plano, aguarde...";
+
+  const resp = await fetch('http://localhost:3000/gerar-plano', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dados)
+  });
+
+  const json = await resp.json();
+  document.getElementById('saida').textContent = JSON.stringify(json, null, 2);
+}
+</script>
+</body>
+</html>
